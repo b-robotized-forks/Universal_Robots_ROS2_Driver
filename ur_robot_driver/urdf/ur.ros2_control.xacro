@@ -46,6 +46,8 @@
     <!-- Placeholder for ros2_control transmission which don't yet exist -->
     <!-- Async when a scheduling policy is set, also for mock hardware -->
     <xacro:property name="is_async" value="${scheduling_policy != ''}"/>
+    <!-- A self_paced thread does not sleep. The blocking read() of the robot paces it, so self_paced always uses the blocking read. -->
+    <xacro:property name="use_non_blocking_read" value="${non_blocking_read and scheduling_policy not in ['self_paced', 'slave']}"/>
 
     <!-- convert any dashes in the name to underscores for ros2_control -->
     <xacro:property name="hw_name" value="${name.replace('-', '_')}"/>
@@ -77,7 +79,7 @@
           <param name="script_command_port">${script_command_port}</param>
           <param name="trajectory_port">${trajectory_port}</param>
           <param name="tf_prefix">${tf_prefix}</param>
-          <param name="non_blocking_read">${non_blocking_read}</param>
+          <param name="non_blocking_read">${use_non_blocking_read}</param>
           <param name="servoj_gain">2000</param>
           <param name="servoj_lookahead_time">0.03</param>
           <param name="use_tool_communication">${use_tool_communication}</param>
