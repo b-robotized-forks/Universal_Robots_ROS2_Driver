@@ -2,6 +2,12 @@
 Changelog for package ur_calibration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+6.3.1 (2026-11-19)
+------------------
+
+6.3.0 (2026-11-13)
+------------------
+
 6.2.0 (2026-10-20)
 ------------------
 * [ur_calibration] Write calibration rpy in the URDF convention (backport `#2030 <https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/issues/2030>`_) (`#2039 <https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/issues/2039>`_)
