@@ -108,6 +108,7 @@ add_library(${PROJECT_NAME} SHARED
   src/tool_contact_controller.cpp
   src/force_mode_controller.cpp
   src/friction_model_controller.cpp
+  src/speed_scaling_state_broadcaster.cpp
   src/freedrive_mode_controller.cpp
   src/gpio_controller.cpp
   src/gravity_update_controller.cpp
